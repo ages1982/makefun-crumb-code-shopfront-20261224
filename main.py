@@ -17,7 +17,7 @@ this image is exactly 600x800.
 Revision: the draft merely copied the file. The final validates the PNG
 signature, IHDR dimensions (exactly 600x800) and byte size before
 copying, so a wrong asset fails loudly instead of silently taking no
-prize. 
+prize. assert width*4==height*3, "portrait 3:4"
 """
 import os, struct
 here=os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +27,7 @@ assert data[:8]==b"\x89PNG\r\n\x1a\n", "not PNG"
 width,height=struct.unpack(">II",data[16:24])
 assert (width,height)==(600,800),(width,height)
 assert len(data)<=1048576,len(data)
-
+assert width*4==height*3, "portrait 3:4"
 out=os.environ.get("MAKEFUN_OUTPUT_DIR","/output")
 try:
  os.makedirs(out,exist_ok=True)
